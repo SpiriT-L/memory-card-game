@@ -1,21 +1,73 @@
-# 🎮 Memory Card Game (React + TypeScript)
+# React + TypeScript + Vite
 
-**Memory Card** is an interactive matching game built with **React** and **TypeScript**, designed to improve attention and short‑term memory. Players flip cards to find matching pairs while the app tracks moves, time, and overall progress. The project demonstrates clean component architecture, state management with hooks, and type‑safe logic.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## ✨ Key Features
-- **Component‑based architecture** — UI is split into reusable and maintainable React components.  
-- **Strict TypeScript typing** — improves reliability and developer experience.  
-- **State management with hooks** (`useState`, `useEffect`) — handles card states, game logic, timers, and move counting.  
-- **Randomized card shuffling** — new layout on every game start.  
-- **Smooth flip animations** — visually appealing transitions for card reveal and match confirmation.  
-- **Score tracking** — counts moves and elapsed time.  
-- **Instant restart** — quickly start a new round with fresh cards.
+Currently, two official plugins are available:
 
-## 🧠 Tech Stack
-- **React 18+**  
-- **TypeScript**  
-- **CSS Modules / Styled Components**  
-- **Vite / CRA** (depending on your setup)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## 🎯 Project Goal
-To build a modern, lightweight, and engaging game that demonstrates proficiency in React, hooks, TypeScript, and interactive UI development. This project serves as a strong portfolio piece, highlighting clean architecture, state management, and attention to user experience.
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
